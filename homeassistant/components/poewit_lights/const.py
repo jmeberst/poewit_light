@@ -2,6 +2,5 @@
 
 DOMAIN = "poewit_lights"
 
-# TODO Update with your own urls
-OAUTH2_AUTHORIZE = "https://www.example.com/auth/authorize"
-OAUTH2_TOKEN = "https://www.example.com/auth/token"
+OAUTH2_AUTHORIZE = "https://dev-poewit.us.auth0.com/oauth/device/code"
+OAUTH2_TOKEN = "https://dev-poewit.us.auth0.com/oauth/token"

@@ -9,17 +9,15 @@ from homeassistant.helpers import aiohttp_client, config_entry_oauth2_flow
 
 from . import api
 
-# TODO List the platforms that you want to support.
-# For your initial PR, limit it to 1 platform.
 _PLATFORMS: list[Platform] = [Platform.LIGHT]
 
 # TODO Create ConfigEntry type alias with ConfigEntryAuth or AsyncConfigEntryAuth object
 # TODO Rename type alias and update all entry annotations
-type New_NameConfigEntry = ConfigEntry[api.AsyncConfigEntryAuth]
+type CustomConfigEntry = ConfigEntry[api.AsyncConfigEntryAuth]
 
 
 # # TODO Update entry annotation
-async def async_setup_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: CustomConfigEntry) -> bool:
     """Set up poewit_lights from a config entry."""
     implementation = (
         await config_entry_oauth2_flow.async_get_config_entry_implementation(
@@ -28,9 +26,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> 
     )
 
     session = config_entry_oauth2_flow.OAuth2Session(hass, entry, implementation)
-
-    # If using a requests-based API lib
-    entry.runtime_data = api.ConfigEntryAuth(hass, session)
 
     # If using an aiohttp-based API lib
     entry.runtime_data = api.AsyncConfigEntryAuth(
@@ -42,7 +37,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> 
     return True
 
 
-# TODO Update entry annotation
-async def async_unload_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: CustomConfigEntry) -> bool:
     """Unload a config entry."""
     return await hass.config_entries.async_unload_platforms(entry, _PLATFORMS)
